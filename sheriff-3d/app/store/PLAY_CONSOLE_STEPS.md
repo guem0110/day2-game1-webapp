@@ -9,7 +9,7 @@
 
 | ✅ | 할 일 | 방법 |
 |---|---|---|
-| ☐ | 게임용 연락 이메일 만들기 | Gmail에서 새 주소를 만들어요 (예: `starbadge.studio@gmail.com`). 만든 주소를 Claude에게 알려 주면 개인정보처리방침에 넣어 드려요 |
+| ✅ | 게임용 연락 이메일 만들기 | `starbadge.studio@gmail.com` (개인정보처리방침에 넣어 둠) |
 | ☐ | GitHub Pages 켜기 | github.com/guem0110/day2-game1-webapp → **Settings → Pages** → Source: **Deploy from a branch** → Branch: **main** / **(root)** → Save |
 | ☐ | 개인정보처리방침 주소가 열리는지 확인 | 몇 분 뒤 `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/privacy.html` 이 열리면 성공 |
 
@@ -38,12 +38,12 @@ Play Console → **모든 앱 → 앱 만들기**
 | ☐ | 개인정보처리방침 | `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/privacy.html` |
 | ☐ | 앱 액세스 권한 | 「모든 기능을 특별한 액세스 권한 없이 이용 가능」 |
 | ☐ | 광고 | 「아니요, 광고가 없습니다」 |
-| ☐ | 콘텐츠 등급 | 설문 이메일 = 게임용 이메일 · 카테고리 **게임** · 폭력 있음(블록 캐릭터, 피 없음) · 나머지 없음 |
+| ☐ | 콘텐츠 등급 | 설문 이메일 = `starbadge.studio@gmail.com` · 카테고리 **게임** · 폭력 있음(블록 캐릭터, 피 없음) · 나머지 없음 |
 | ☐ | 타겟층 | **13~15세, 16~17세, 18세 이상** 체크 (12세 이하 체크 안 함) · 「어린이 관심 유발」 아니요 |
 | ☐ | 뉴스 앱 | 아니요 |
 | ☐ | 데이터 보안 | `listing.md` 표 그대로 (사용자 제작 콘텐츠 + 비정상 종료 로그·진단 · 전송 중 암호화 예 · 계정 없음) |
 | ☐ | 정부 앱 · 금융 기능 · 건강 | 해당 없음 |
-| ☐ | 앱 카테고리 · 연락처 | 카테고리 **액션** · 이메일 = 게임용 이메일 · 웹사이트는 비워도 돼요 |
+| ☐ | 앱 카테고리 · 연락처 | 카테고리 **액션** · 이메일 = `starbadge.studio@gmail.com` · 웹사이트는 비워도 돼요 |
 | ☐ | 기본 스토어 등록정보 | 아래 3단계 |
 
 ---
@@ -70,7 +70,7 @@ Play Console → **모든 앱 → 앱 만들기**
 1. 왼쪽 **테스트 → 비공개 테스트** → 트랙 **관리** (기본 「Closed testing - Alpha」)
 2. **국가/지역**: 대한민국 (해외 테스터가 있으면 그 나라도 추가)
 3. **테스터** 탭 → **이메일 목록 만들기** → 테스터 Gmail 주소 붙여 넣기 → 저장
-   - **의견 URL 또는 이메일**: 게임용 이메일
+   - **의견 URL 또는 이메일**: `starbadge.studio@gmail.com`
 4. **새 버전 만들기**
    - Play 앱 서명: **사용(기본값)** 그대로 두기
    - App Bundle 업로드: `badge-of-the-frontier-1.8.2.aab`
