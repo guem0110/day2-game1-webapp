@@ -10,6 +10,9 @@
 | 무료/유료 | 무료 |
 | 광고 포함 | 아니요 |
 | 인앱 결제 | 없음 |
+| 연락처 이메일 | `starbadge.studio@gmail.com` |
+| 웹사이트 | `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/about.html` |
+| 개인정보처리방침 | `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/privacy.html` |
 
 ## 간단한 설명 (최대 80자)
 ```

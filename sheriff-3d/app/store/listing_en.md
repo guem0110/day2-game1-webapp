@@ -63,3 +63,8 @@ No ads. No in-app purchases. No login.
 ## Notes
 - English screenshots: `store/en/screenshot-1.png` ~ `screenshot-8.png` (1920 × 1080). The feature graphic can be shared.
 - The game switches to English automatically when the phone language is not Korean (🌐 button on the title screen and in Settings).
+
+## Contact
+- Email: `starbadge.studio@gmail.com`
+- Website: `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/about.html`
+- Privacy policy: `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/privacy.html`

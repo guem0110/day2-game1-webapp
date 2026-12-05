@@ -40,4 +40,4 @@ Play Console 입력칸의 글자 수 제한에 맞춰 골라 쓰세요 (짧은 �
 > It's free with no ads, and we keep updating it based on player feedback. Tell us anytime with 🐞 Report a bug or 📝 Send feedback in the game!
 
 ## 4. 웹사이트 칸
-- 게임 소개 페이지(`about.html`)를 GitHub Pages로 공개하면 그 주소를 넣을 수 있어요.
+- `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/about.html` (게임 소개 페이지 · GitHub Pages로 공개됨)

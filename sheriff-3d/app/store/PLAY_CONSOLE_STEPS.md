@@ -10,8 +10,8 @@
 | ✅ | 할 일 | 방법 |
 |---|---|---|
 | ✅ | 게임용 연락 이메일 만들기 | `starbadge.studio@gmail.com` (개인정보처리방침에 넣어 둠) |
-| ☐ | GitHub Pages 켜기 | github.com/guem0110/day2-game1-webapp → **Settings → Pages** → Source: **Deploy from a branch** → Branch: **main** / **(root)** → Save |
-| ☐ | 개인정보처리방침 주소가 열리는지 확인 | 몇 분 뒤 `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/privacy.html` 이 열리면 성공 |
+| ✅ | GitHub Pages 켜기 | github.com/guem0110/day2-game1-webapp → **Settings → Pages** → Source: **Deploy from a branch** → Branch: **main** / **(root)** → Save |
+| ✅ | 개인정보처리방침 주소가 열리는지 확인 | 몇 분 뒤 `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/privacy.html` 이 열리면 성공 |
 
 ---
 
@@ -43,7 +43,7 @@ Play Console → **모든 앱 → 앱 만들기**
 | ☐ | 뉴스 앱 | 아니요 |
 | ☐ | 데이터 보안 | `listing.md` 표 그대로 (사용자 제작 콘텐츠 + 비정상 종료 로그·진단 · 전송 중 암호화 예 · 계정 없음) |
 | ☐ | 정부 앱 · 금융 기능 · 건강 | 해당 없음 |
-| ☐ | 앱 카테고리 · 연락처 | 카테고리 **액션** · 이메일 = `starbadge.studio@gmail.com` · 웹사이트는 비워도 돼요 |
+| ☐ | 앱 카테고리 · 연락처 | 카테고리 **액션** · 이메일 = `starbadge.studio@gmail.com` · 웹사이트 = `https://guem0110.github.io/day2-game1-webapp/sheriff-3d/about.html` |
 | ☐ | 기본 스토어 등록정보 | 아래 3단계 |
 
 ---
