@@ -5882,7 +5882,7 @@ function startRace(o){
   P.mounts=[o.mount]; P.mount=o.mount; setRiding(true);
   if(dog){ dog.g.visible=false; }
   if(!o.mp && o.bots) RACE_BOTS.forEach((B,i)=>{ const pool=MOUNT_IDS.filter(k=>k!=='coach'), mid=(o.gp&&o.gp.botMounts[i])||pool[Math.floor(Math.random()*pool.length)], s=slot(i+1);
-    const bot={nm:B.nm, base:B.base, r:makeRacer(mid,B.c,'🤖 '+B.nm), x:s.x, z:s.z, yaw:yaw0, p:0, fin:0, off:(i-1)*2.2, dashT:0, dashCd:2+i};
+    const bot={nm:B.nm, base:B.base, r:makeRacer(mid,B.c,'🤖 '+B.nm), x:s.x, z:s.z, yaw:yaw0, p:0, fin:0, off:(i-1)*2.2, dashT:0, dashCd:2+i, ph:0};
     bot.r.g.position.set(bot.x,0,bot.z); bot.r.g.rotation.y=yaw0; race.bots.push(bot); });
   if(!o.mp && o.ghost){ const gs=(raceOpt.gsrc==='friend'&&!o.gp&&friendGhost(o.c))||LS.get('sheriffRaceGhost'+o.c,null); if(gs && Array.isArray(gs.pts) && gs.pts.length>10 && MOUNTS[gs.mt]){ race.gh={pts:gs.pts, t:gs.t, nm:gs.nm||'', r:makeRacer(gs.mt,gs.nm?0xffcc80:0xb3e5fc,(gs.nm?'👥 '+gs.nm+' ':'👻 내 최고 ')+fmtRace(gs.t),0.38)}; race.gh.r.g.position.set(s0.x,0,s0.z); } }
   raceItemsSetup(); raceSetNext(); paintModeHud();
@@ -5911,7 +5911,7 @@ function updateRaceBot(b,dt,meProg){
   b.x+=-Math.sin(b.yaw)*sp*dt; b.z+=-Math.cos(b.yaw)*sp*dt;
   const pp={x:b.x,z:b.z}; pushOut(pp,M.rad); clampArena(pp,3); b.x=pp.x; b.z=pp.z;
   if(Math.hypot(G.x-b.x,G.z-b.z)<RACE_GATE_R && !b.fin){ b.p++; if(b.p>=n*race.laps) b.fin=race.t; }
-  b.ph+=dt*M.gait*(sp/14); const g=b.r.g; g.position.set(b.x,Math.abs(Math.sin(b.ph))*M.bob,b.z); g.rotation.y=b.yaw;
+  b.ph=(b.ph||0)+dt*(M.gait||10)*(sp/14); if(!isFinite(b.ph)) b.ph=0; const g=b.r.g; g.position.set(b.x,Math.abs(Math.sin(b.ph))*(M.bob||0),b.z); g.rotation.y=b.yaw;   // ph 시작값이 없어 NaN → 봇이 안 보이던 문제
   (b.r.m.userData.legs||[]).forEach(([lg,s])=>lg.rotation.x=Math.sin(b.ph)*0.8*s);
   if(b.r.m.userData.wheels) b.r.m.userData.wheels.forEach(w=>w.rotation.x-=sp*dt/0.7);
   if(b.dashT>0 && Math.random()<0.5) burst(b.x,0.3,b.z,0xd9c29a,1);
@@ -6369,9 +6369,30 @@ ACH.push(
 // =====================================================
 //  🌐 English · ⏸ 자동 멈춤 · 📲 진동 · 🖥 성능 자동 조절 · 🎁 돌아오기 선물 · 🧯 오류 기록
 // =====================================================
-const GAME_VER='1.8.3';
+const GAME_VER='1.8.4';
 var LANG = SET.lang || ((navigator.language||'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en');
 const I18N_RAW=`황야의 배지|Badge of the Frontier
+다이너마이트|Dynamite
+🪢 올가미|🪢 Lasso
+⚡ 번개|⚡ Lightning
+🌪 회오리|🌪 Twister
+🥕 당근|🥕 Carrot
+🧊 빙판|🧊 Ice patch
+👻 유령|👻 Ghost
+⭐ 별!|⭐ Star!
+⭐ 끄떡없어요!|⭐ Unstoppable!
+👻 끄떡없어요!|👻 Untouchable!
+🧨 다이너마이트에 맞았어요!|🧨 Hit by dynamite!
+🌪 회오리에 휘말렸어요!|🌪 Caught in a twister!
+⚡ 번개! 모두 느려졌어요|⚡ Lightning! Everyone slowed down
+⭐ 별에 부딪혔어요!|⭐ Bumped by a star!
+🧊 빙판에 미끄러졌어요!|🧊 Slipped on ice!
+🍌 미끄러졌어요!|🍌 Slipped!
+🛡 방패로 막았어요!|🛡 Blocked by your shield!
+경주 폭파범|Race bomber
+경주에서 다이너마이트 5× 맞히기|Hit 5 dynamite throws in races
+반짝반짝 질주|Sparkle dash
+⭐ 별로 기수 3 players 밀쳐 내기|Bump 3 riders with a ⭐ star
 🔒 개인정보처리방침|🔒 Privacy policy
 어떤 정보를 어떻게 다루는지|What we collect and how we use it
 · 회원가입·로그인이 없고, 이름·전화번호·이메일·위치 같은 개인정보를 모으지 않아요.|· No sign-up or login; we don't collect personal info like your name, phone number, email or location.
@@ -7883,7 +7904,7 @@ Enter 로 다시 시작|Press Enter to play again
 const I18N=new Map(I18N_RAW.split('\n').filter(l=>l.includes('|')).map(l=>{ const i=l.indexOf('|'); return [l.slice(0,i), l.slice(i+1)]; }));
 const I18N_RE=new RegExp([...I18N.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 const I18N_EXACT={'나':'Me','시작':'Start','크게':'Large','아주 크게':'Extra large','보통':'Normal','끔':'Off'};
-Object.assign(I18N_EXACT,{"발사":"Fire","투척":"Throw","장전":"Reload","무기":"Weapon","덮치기":"Pounce","기본":"Basic","황금":"Gold","하양":"White","금":"Gold","🐎 애마":"🐎 Lightning","🐴 백마":"🐴 Silver Arrow","🦬 들소":"🦬 Thunder","검정": "Black", "흰색": "White", "빨강": "Red", "보라": "Purple", "남색": "Navy", "초록": "Green", "적갈색": "Russet", "회색": "Gray", "흑마": "Black horse", "은빛": "Silver", "흑요석": "Obsidian", "루비": "Ruby", "비취": "Jade", "없음": "None", "흙먼지": "Dust", "풀잎": "Grass", "불꽃": "Flame", "별가루": "Stardust", "하트": "Hearts", "눈송이": "Snowflakes", "파랑": "Blue", "무지개": "Rainbow", "깃털": "Feather", "별 장식": "Star ornament", "황소 뿔": "Bull horns", "불꽃 깃": "Flame plume", "기본 별": "Basic star", "은 별": "Silver star", "루비 별": "Ruby star", "전설 별": "Legendary star", "장미": "Rose", "민트": "Mint", "독 뱉기": "Venom spit", "분신술": "Clone trick", "활": "Bow", "일반 적": "Common enemies", "러너": "Runner", "특수 적": "Special enemies", "바람": "Breeze", "그림자": "Shadow", "질주": "Sprint", "거대화": "Gigantism", "떼거리": "Swarm", "황금 비": "Gold rain", "🃏 카드": "🃏 Cards", "🗼 탑": "🗼 Tower", "🌙 웨이브": "🌙 Wave", "도달": " reached", "🔥 기술:": "🔥 Skills:", "🔫 무기": "🔫 Weapons", "🔮 유물": "🔮 Relics", "흑단": "Ebony", "눈꽃": "Snowflake", "적갈": "Russet", "잿빛": "Ash", "청록": "Teal", "진홍": "Crimson", "보라 (Lv": "Purple (Lv", "빨강 (Lv": "Red (Lv", "파랑 (Lv": "Blue (Lv", "초록 (Lv": "Green (Lv", "검정 (Lv": "Black (Lv", "하양 (Lv": "White (Lv", "금 (Lv": "Gold (Lv"});
+Object.assign(I18N_EXACT,{"올가미":"Lasso","번개":"Lightning","회오리":"Twister","당근":"Carrot","빙판":"Ice patch","유령":"Ghost","별":"Star","발사":"Fire","투척":"Throw","장전":"Reload","무기":"Weapon","덮치기":"Pounce","기본":"Basic","황금":"Gold","하양":"White","금":"Gold","🐎 애마":"🐎 Lightning","🐴 백마":"🐴 Silver Arrow","🦬 들소":"🦬 Thunder","검정": "Black", "흰색": "White", "빨강": "Red", "보라": "Purple", "남색": "Navy", "초록": "Green", "적갈색": "Russet", "회색": "Gray", "흑마": "Black horse", "은빛": "Silver", "흑요석": "Obsidian", "루비": "Ruby", "비취": "Jade", "없음": "None", "흙먼지": "Dust", "풀잎": "Grass", "불꽃": "Flame", "별가루": "Stardust", "하트": "Hearts", "눈송이": "Snowflakes", "파랑": "Blue", "무지개": "Rainbow", "깃털": "Feather", "별 장식": "Star ornament", "황소 뿔": "Bull horns", "불꽃 깃": "Flame plume", "기본 별": "Basic star", "은 별": "Silver star", "루비 별": "Ruby star", "전설 별": "Legendary star", "장미": "Rose", "민트": "Mint", "독 뱉기": "Venom spit", "분신술": "Clone trick", "활": "Bow", "일반 적": "Common enemies", "러너": "Runner", "특수 적": "Special enemies", "바람": "Breeze", "그림자": "Shadow", "질주": "Sprint", "거대화": "Gigantism", "떼거리": "Swarm", "황금 비": "Gold rain", "🃏 카드": "🃏 Cards", "🗼 탑": "🗼 Tower", "🌙 웨이브": "🌙 Wave", "도달": " reached", "🔥 기술:": "🔥 Skills:", "🔫 무기": "🔫 Weapons", "🔮 유물": "🔮 Relics", "흑단": "Ebony", "눈꽃": "Snowflake", "적갈": "Russet", "잿빛": "Ash", "청록": "Teal", "진홍": "Crimson", "보라 (Lv": "Purple (Lv", "빨강 (Lv": "Red (Lv", "파랑 (Lv": "Blue (Lv", "초록 (Lv": "Green (Lv", "검정 (Lv": "Black (Lv", "하양 (Lv": "White (Lv", "금 (Lv": "Gold (Lv"});
 const trCache=new Map();
 function tr(s){
   if(LANG!=='en' || !s || !/[가-힣]/.test(s)) return s;
@@ -9947,6 +9968,134 @@ function openPrivacy(){
   $('prvCopy').onclick=()=>copyText(PRIVACY_URL);
   track('privacyOpen');
 }
+// =====================================================
+//  🎁 경주 아이템 8가지 더 (🧨 다이너마이트 · 🪢 올가미 · ⚡ 번개 · 🌪 회오리 · ⭐ 별 · 🥕 당근 · 🧊 빙판 · 👻 유령)
+//  등수에 따라 나오는 아이템이 달라져요 (뒤에 있을수록 센 아이템) · 컴퓨터 기수도 써요
+// =====================================================
+Object.assign(RITEMS,{
+  bomb:{icon:'🧨',name:'다이너마이트'}, lasso:{icon:'🪢',name:'올가미'}, bolt:{icon:'⚡',name:'번개'}, twister:{icon:'🌪',name:'회오리'},
+  star:{icon:'⭐',name:'별'}, carrot:{icon:'🥕',name:'당근'}, ice:{icon:'🧊',name:'빙판'}, ghost:{icon:'👻',name:'유령'}
+});
+const RI_POOL={
+  front:{boost:2,trap:3,shield:2,ice:2,ghost:1,carrot:1},
+  mid:  {boost:2,trap:2,shield:1,bomb:2,lasso:2,ice:1,carrot:2,ghost:1,twister:1},
+  back: {bomb:2,lasso:2,bolt:2,twister:2,star:2,carrot:2,boost:1}
+};
+function riProg(r){ return r==='me' ? (race.fin?1e6:raceProg(race.p,P.x,P.z)) : (r.fin?1e6-r.fin:raceProg(r.p,r.x,r.z)); }
+function riRacers(){ return ['me'].concat(race.bots); }
+function riPlace(r){ const me=riProg(r); let pl=1; for(const o of riRacers()) if(o!==r && riProg(o)>me) pl++; return pl; }
+function riPos(r){ return r==='me' ? {x:P.x,z:P.z} : {x:r.x,z:r.z}; }
+giveRaceItem=function(who){
+  if(race.mp){ const pool=['boost','shield','carrot','star','ghost']; return pool[Math.floor(Math.random()*pool.length)]; }
+  const n=riRacers().length, pl=who?riPlace(who):Math.ceil(n/2), W=RI_POOL[pl===1?'front':pl===n?'back':'mid'];
+  let tot=0; for(const k in W) tot+=W[k]; let r=Math.random()*tot; for(const k in W){ r-=W[k]; if(r<=0) return k; } return 'boost';
+};
+// 맞았을 때 (방패는 한 번 막고 사라짐 · 별·유령은 무시)
+function riHit(r,spin,txt){
+  if(r==='me'){
+    if(P.raceStarT>0||P.raceGhostT>0){ popText((P.raceStarT>0?'⭐':'👻')+' 끄떡없어요!','#fff59d',0.7); return false; }
+    if(P.raceShield>0){ P.raceShield=0; popText('🛡 방패로 막았어요!','#80d8ff',0.8); sfx('clang'); return false; }
+    P.spinT=spin; P.mSpdT=spin; P.mSpdMul=0.25; popText(txt,'#ff8a65',0.9); sfx('hurt'); vib(120); return true;
+  }
+  if(r.starT>0||r.ghostT>0) return false;
+  if(r.shieldT>0){ r.shieldT=0; return false; }
+  r.spinT=Math.max(r.spinT||0,spin); return true;
+}
+function riSlow(r,t,mul){ if(r==='me'){ if(P.raceStarT>0||P.raceGhostT>0) return; P.mSpdT=Math.max(P.mSpdT||0,t); P.mSpdMul=mul; } else if(!(r.starT>0||r.ghostT>0)){ r.slowT=t; r.slowMul=mul; } }
+function riAhead(r,maxD){ const me=riProg(r), p=riPos(r); let best=null, bp=1e9;
+  for(const o of riRacers()){ if(o===r) continue; const op=riProg(o); if(op<=me||op>=1e5) continue; const q=riPos(o), d=Math.hypot(q.x-p.x,q.z-p.z); if(d<=maxD && op<bp){ bp=op; best=o; } } return best; }
+function riLeader(r){ let best=null, bp=-1; for(const o of riRacers()){ if(o===r) continue; const op=riProg(o); if(op>=1e5) continue; if(op>bp){ bp=op; best=o; } } return best; }
+function riLine(a,b,col){ try{ addTracer(new THREE.Vector3(a.x,1.4,a.z),new THREE.Vector3(b.x,1.4,b.z),col); }catch(e){} }
+function riUse(r,it){
+  const p=riPos(r), yaw=r==='me'?P.yaw:r.yaw, me=r==='me';
+  if(it==='bomb'){ const t=riAhead(r,45); if(t){ const q=riPos(t); riLine(p,q,0xff7043); burst(q.x,1,q.z,0xff7043,26); sfx('boom'); riHit(t,1.0,'🧨 다이너마이트에 맞았어요!'); if(me) track('raceBomb'); }
+    else { const x=p.x-Math.sin(yaw)*12, z=p.z-Math.cos(yaw)*12; burst(x,1,z,0xff7043,20); sfx('boom'); } }
+  else if(it==='lasso'){ const t=riAhead(r,38); if(t){ const q=riPos(t); riLine(p,q,0xc8a165); sfx('whoosh');
+      if(me){ P.lassoT=0.55; P.lassoTo=t; } else { r.x+=(q.x-r.x)*0.6; r.z+=(q.z-r.z)*0.6; burst(r.x,1,r.z,0xc8a165,10); }
+      riSlow(t,0.8,0.55); } }
+  else if(it==='bolt'){ for(const o of riRacers()) if(o!==r){ riSlow(o,2.2,0.5); const q=riPos(o); burst(q.x,2.5,q.z,0xfff176,14); } sfx('thunder'); if(!me) popText('⚡ 번개! 모두 느려졌어요','#fff176',1); }
+  else if(it==='twister'){ const t=riLeader(r); if(t){ const q=riPos(t); burst(q.x,1.5,q.z,0xbcaaa4,30); sfx('whoosh'); riHit(t,1.6,'🌪 회오리에 휘말렸어요!'); } }
+  else if(it==='star'){ if(me){ P.raceStarT=4; P.mSpdT=4; P.mSpdMul=1.3; } else { r.starT=4; } sfx('reward'); }
+  else if(it==='carrot'){ if(me){ P.mSpdT=4; P.mSpdMul=1.35; } else { r.carrotT=4; } burst(p.x,0.8,p.z,0xff9800,12); sfx('pickup'); }
+  else if(it==='ice'){ const x=p.x+Math.sin(yaw)*3, z=p.z+Math.cos(yaw)*3; const m=new THREE.Mesh(new THREE.CircleGeometry(2.4,20),new THREE.MeshBasicMaterial({color:0xb3e5fc,transparent:true,opacity:0.7,depthWrite:false})); m.rotation.x=-Math.PI/2; m.position.set(x,0.06,z); raceG.add(m); race.ices.push({x,z,m,own:r,t:12,arm:0.8,hit:new Set()}); sfx('throw'); }
+  else if(it==='ghost'){ if(me) P.raceGhostT=4; else r.ghostT=4; sfx('whoosh'); burst(p.x,1.2,p.z,0xe0f7fa,16); }
+}
+const _raceItemsSetup=raceItemsSetup;
+raceItemsSetup=function(){
+  _raceItemsSetup(); race.ices=[]; P.raceStarT=0; P.raceGhostT=0; P.lassoT=0;
+  // 상자 줄을 조금 더 (홀수 구간 중 4칸마다 2개짜리 줄)
+  const n=race.n;
+  for(let i=1;i<n;i+=4){ const a=race.gates[i], b=race.gates[(i+1)%n];
+    for(const off of [-2,2]){ const dx=b.x-a.x, dz=b.z-a.z, dl=Math.hypot(dx,dz)||1, x=(a.x+b.x)/2+(-dz/dl)*off, z=(a.z+b.z)/2+(dx/dl)*off;
+      const m=new THREE.Mesh(boxGeo(1.1,1.1,1.1),new THREE.MeshLambertMaterial({color:0xffca28,emissive:0x664400,transparent:true,opacity:0.92})); m.position.set(x,1.1,z); raceG.add(m);
+      race.boxes.push({x,z,m,t:0}); } }
+};
+useRaceItem=function(){
+  if(!race || race.state!=='go' || race.fin) return;
+  const it=P.raceItem; if(!it){ popText('🎁 길 위의 노란 상자를 지나가면 아이템!','#ffd54f',1); return; }
+  if(it==='boost'||it==='trap'||it==='shield'){ return _useRaceItem(); }
+  P.raceItem=null; riUse('me',it); popText(RITEMS[it].icon+' '+RITEMS[it].name+'!','#ffd54f',0.9); track('raceItem');
+};
+const _useRaceItem=(function(){ const f=function(){ const it=P.raceItem; P.raceItem=null;
+  if(it==='boost'){ P.mSpdT=2; P.mSpdMul=1.6; sfx('whoosh'); burst(P.x,0.6,P.z,0xff7043,20); }
+  else if(it==='trap'){ dropRaceTrap(P.x+Math.sin(P.yaw)*2.5,P.z+Math.cos(P.yaw)*2.5,'me'); }
+  else { P.raceShield=6; sfx('clang'); }
+  popText(RITEMS[it].icon+' '+RITEMS[it].name+'!','#ffd54f',0.9); track('raceItem'); }; return f; })();
+raceItemsTick=function(dt){
+  if(!race.boxes) return;
+  // 상자 줍기 (등수에 맞는 아이템)
+  for(const bx of race.boxes){ bx.m.rotation.y+=dt*2; bx.m.rotation.x+=dt*1.3;
+    if(bx.t>0){ bx.t-=dt; bx.m.visible=bx.t<=0; continue; }
+    for(const r of riRacers()){ const q=riPos(r); if(Math.hypot(q.x-bx.x,q.z-bx.z)<1.7){ bx.t=5; bx.m.visible=false; burst(bx.x,1.1,bx.z,0xffd54f,10);
+      if(r==='me'){ if(!P.raceItem && !race.fin){ P.raceItem=giveRaceItem('me'); sfx('pickup'); popText('🎁 '+RITEMS[P.raceItem].icon+' '+RITEMS[P.raceItem].name+' ('+(TOUCH?'✨ 버튼':skillKeyName())+'로 쓰기)','#ffd54f',1.4); } }
+      else if(!r.item) r.item=giveRaceItem(r); break; } } }
+  // 컴퓨터 기수의 아이템 쓰기
+  for(const b of race.bots){ if(!b.item) continue; b.itemT=(b.itemT||0)+dt; if(b.itemT<1.2) continue; b.itemT=0;
+    const it=b.item;
+    if(it==='boost'){ b.boostT=2; b.item=null; } else if(it==='shield'){ b.shieldT=6; b.item=null; }
+    else if(it==='trap'){ if(Math.hypot(P.x-b.x,P.z-b.z)<18){ dropRaceTrap(b.x+Math.sin(b.yaw)*2.5,b.z+Math.cos(b.yaw)*2.5,b); b.item=null; } }
+    else if(it==='bomb'||it==='lasso'){ if(riAhead(b,it==='bomb'?45:38)){ riUse(b,it); b.item=null; } }
+    else if(it==='ice'){ if(riProg('me')<riProg(b) && Math.hypot(P.x-b.x,P.z-b.z)<25){ riUse(b,it); b.item=null; } }
+    else { riUse(b,it); b.item=null; } }
+  // 상태 시간 줄이기
+  for(const b of race.bots){ for(const k of ['spinT','boostT','shieldT','slowT','starT','carrotT','ghostT']) b[k]=Math.max(0,(b[k]||0)-dt); if(b.spinT>0) b.r.g.rotation.y+=dt*12;
+    if(b.starT>0 && Math.random()<dt*8) burst(b.x,1.4,b.z,0xfff59d,2);
+    if(b.starT>0) for(const o of riRacers()){ if(o===b) continue; const q=riPos(o); if(Math.hypot(q.x-b.x,q.z-b.z)<2.2) riHit(o,0.8,'⭐ 별에 부딪혔어요!'); } }
+  P.raceShield=Math.max(0,(P.raceShield||0)-dt); P.raceStarT=Math.max(0,(P.raceStarT||0)-dt); P.raceGhostT=Math.max(0,(P.raceGhostT||0)-dt);
+  if(P.raceStarT>0){ if(Math.random()<dt*10) burst(P.x,1.5,P.z,[0xfff59d,0xffd54f,0x80deea][Math.floor(Math.random()*3)],2);
+    for(const b of race.bots) if(Math.hypot(b.x-P.x,b.z-P.z)<2.2 && riHit(b,0.8,'')) { burst(b.x,1,b.z,0xfff59d,10); track('raceStarBump'); } }
+  if(P.raceGhostT>0 && Math.random()<dt*6) burst(P.x,1.2,P.z,0xe0f7fa,1);
+  if(P.lassoT>0 && P.lassoTo){ P.lassoT-=dt; const q=riPos(P.lassoTo), d=Math.hypot(q.x-P.x,q.z-P.z); if(d>2.5){ const st=Math.min(d-2.5,32*dt); P.x+=(q.x-P.x)/d*st; P.z+=(q.z-P.z)/d*st; } if(Math.random()<0.5) riLine(P,q,0xc8a165); if(P.lassoT<=0) P.lassoTo=null; }
+  if(P.spinT>0){ P.spinT-=dt; P.yaw+=dt*9; }
+  // 🍌 덫
+  for(let i=race.traps.length-1;i>=0;i--){ const t=race.traps[i]; t.t-=dt; t.arm-=dt; t.m.rotation.y+=dt;
+    let hit=false;
+    if(t.arm<=0 && t.own!=='me' && Math.hypot(P.x-t.x,P.z-t.z)<1.6){ hit=true; riHit('me',1.1,'🍌 미끄러졌어요!'); }
+    for(const b of race.bots){ if(hit) break; if(t.arm<=0 && t.own!==b && Math.hypot(b.x-t.x,b.z-t.z)<1.6){ hit=true; if(riHit(b,1.1,'') && t.own==='me') track('raceTrapHit'); } }
+    if(hit || t.t<=0){ raceG.remove(t.m); race.traps.splice(i,1); burst(t.x,0.4,t.z,0xffeb3b,8); } }
+  // 🧊 빙판 (사라지지 않고 12초 동안 남아요 · 한 사람당 한 번)
+  for(let i=race.ices.length-1;i>=0;i--){ const c=race.ices[i]; c.t-=dt; c.arm-=dt; c.m.material.opacity=0.7*Math.min(1,c.t/2);
+    if(c.arm<=0) for(const r of riRacers()){ if(r===c.own||c.hit.has(r)) continue; const q=riPos(r); if(Math.hypot(q.x-c.x,q.z-c.z)<2.4){ c.hit.add(r);
+        if(r==='me'){ if(riHit('me',0.6,'🧊 빙판에 미끄러졌어요!')){ P.mSpdT=1.4; P.mSpdMul=0.45; } } else if(riHit(r,0.6,'')) riSlow(r,1.4,0.45); } }
+    if(c.t<=0){ raceG.remove(c.m); c.m.geometry.dispose(); race.ices.splice(i,1); } }
+  if(race.state==='go') P.hp=P.maxHp;
+};
+const _updateRaceBot=updateRaceBot;
+updateRaceBot=function(b,dt,meProg){
+  const base=b.base; let mul=1; if(b.slowT>0) mul*=b.slowMul||0.5; if(b.starT>0) mul*=1.3; if(b.carrotT>0) mul*=1.35;
+  b.base=base*mul; try{ _updateRaceBot(b,dt,meProg); } finally { b.base=base; }
+  if(b.ghostT>0) b.r.g.traverse(o=>{ if(o.material && !o.userData.ghostMat){ o.userData.ghostMat=1; o.material=o.material.clone(); o.material.transparent=true; o.material.opacity=0.4; } });
+  else if(b.r.g.userData.wasGhost!==false){ b.r.g.traverse(o=>{ if(o.userData.ghostMat){ o.userData.ghostMat=0; o.material.opacity=1; o.material.transparent=false; } }); }
+  b.r.g.userData.wasGhost=b.ghostT>0;
+};
+raceItemHud=function(){
+  let s=P.raceItem ? ' · '+RITEMS[P.raceItem].icon+' '+(TOUCH?'':skillKeyName()) : '';
+  if(P.raceShield>0) s+=' · 🛡'; if(P.raceStarT>0) s+=' · ⭐'; if(P.raceGhostT>0) s+=' · 👻';
+  return s;
+};
+ACH.push({id:'raceBomb5', icon:'🧨', name:'경주 폭파범', desc:'경주에서 다이너마이트 5번 맞히기', key:'raceBomb', n:5, coin:150},
+         {id:'raceStar', icon:'⭐', name:'반짝반짝 질주', desc:'⭐ 별로 기수 3명 밀쳐 내기', key:'raceStarBump', n:3, coin:150});
+
 // =====================================================
 //  업데이트
 // =====================================================
