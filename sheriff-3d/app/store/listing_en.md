@@ -9,7 +9,7 @@ Badge of the Frontier
 
 ## Short description (max 80)
 ```
-Wild West 3D shooter: 12 bosses, card runs, mount races, 4-player co-op. No ads
+Wild West 3D shooter! 14 bosses, a 20-chapter story, 4-player co-op. No ads
 ```
 
 ## Full description (max 4000)
@@ -18,12 +18,12 @@ Wild West 3D shooter: 12 bosses, card runs, mount races, 4-player co-op. No ads
 
 Badge of the Frontier is a blocky Wild West 3D shooter. Hold off wave after wave of bandits and face a giant boss every 5 waves.
 
-■ 12 giant bosses
-Rattlesnake, Mad Miner, Train-robber boss, Raging Bull, Ghost Gunslinger, Outlaw Blackjack, a dive-bombing Giant Eagle, a spike-shooting Cactus Golem, the Twin Outlaws, a Volcano Giant, a Swamp Croc and a traitor Cavalry Captain. In co-op a Giant Outlaw appears whose two weak points must be hit together.
+■ 14 giant bosses
+Rattlesnake, Mad Miner, Train-robber boss, Raging Bull, Ghost Gunslinger, Outlaw Blackjack, a dive-bombing Giant Eagle, a spike-shooting Cactus Golem, the Twin Outlaws, a Volcano Giant, a Swamp Croc, a traitor Cavalry Captain and the story's final boss, 👤 the Shadow Sheriff. In co-op a Giant Outlaw appears whose two weak points must be hit together.
 At half health every boss enters 😡 phase 2 and turns the stage against you — rolling boulders, quicksand, tornadoes, falling rocks and cracking ground.
 
-■ 10 stages
-Golden desert, red canyon, western town, volcano mine, snowy pass, haunted graveyard, swamp, cavalry fort, a lantern-lit gold mine and a railyard with passing trains. Weather and time of day change too.
+■ 12 stages
+Golden desert, red canyon, western town, volcano mine, snowy pass, haunted graveyard, swamp, cavalry fort, a lantern-lit gold mine, a railyard with passing trains, a ghost town full of tumbleweeds and a silver mine with falling stalactites. Weather and time of day change too.
 
 ■ 13 weapons and upgrades
 Revolver, shotgun, rifle, Gatling gun, dynamite, golden revolver, twin pistols, bow, lasso, molotov, scatter cannon, lightning pistol and boomerang. Upgrade them with the wandering merchant and set bear traps and powder kegs.
@@ -37,8 +37,10 @@ Level them up in your garage, paint them, and unlock a unique skill for each mou
 Adopt a sheriff dog that learns new tricks, plus an eagle or raccoon pal.
 
 ■ Lots of modes
+📖 Story mode: 20 chapters in two parts
+🌙 Night raid: hold out 10 waves by lantern light until dawn
 🃏 Card adventure: pick 1 of 3 power cards after every wave
-🗺 Bounty map: 20 short challenges, collect 60 stars
+🗺 Bounty map: 40 short challenges, collect 120 stars
 Classic · Endless mutation · Weekly event · Weekly boss rush (9 bosses) · 🎰 Daily rule
 🔔 Quick-draw duels · 🎯 Practice range · special missions
 
@@ -46,7 +48,8 @@ Classic · Endless mutation · Weekly event · Weekly boss rush (9 bosses) · �
 Sheriff levels and titles, 70+ achievements (some hidden), daily challenges, login rewards, season pass, bestiary, cosmetics and photo mode.
 
 ■ Play with friends
-Co-op, versus, team battles, duels and races (up to 4), a weekly friend league, coin gifts and record comparison
+Co-op, versus, team battles, duels, races and 📖 story together (up to 4), a 🐉 weekly friend raid, 👻 friend ghost races, a weekly friend league, coin gifts and record comparison
+🎉 Everyone dances together at the celebrations on waves 20, 40, 60 and 100!
 
 ■ Online hall of fame
 Compete on leaderboards for every difficulty, events, boss rush, duels and races.

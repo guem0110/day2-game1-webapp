@@ -53,36 +53,69 @@
 
 ## 3. 테스터 모집 글 (복사해서 쓰세요)
 
-### 카톡·문자용 (짧게)
-```
-🤠 제가 만든 게임 「황야의 배지」 테스터를 모집해요!
-서부 보안관이 되어 악당과 거대 보스 9종을 물리치는 3D 슈팅 게임이에요.
-친구와 최대 4명 협동·팀 대결도 돼요 👥
+> 「테스트 참여 링크」는 Play Console → 테스트 → 비공개 테스트 → **테스터** 탭 맨 아래에 있어요. 아래 `[링크]` 자리에 붙여 넣으세요.
 
-🙏 부탁: 안드로이드 폰에서 14일 동안 앱을 지우지 말고 가끔 해 주세요
-📧 Google Play에 쓰는 Gmail 주소를 알려 주시면 초대 링크를 보내 드릴게요!
+### 가족·친구·동료용 (카톡·문자, 짧게)
+```
+🤠 내가 만든 게임 「황야의 배지」를 구글 플레이에 올리려고 해!
+출시하려면 테스터 12명이 14일 동안 설치해 둬야 해서 부탁할게 🙏
+
+1) 구글 플레이에 쓰는 Gmail 주소를 나한테 알려 줘
+2) 내가 보내는 링크에서 「테스터 되기」 → 설치
+3) 14일 동안 지우지만 말아 줘 (가끔 한 판 해 주면 더 좋아!)
+
+서부 보안관이 돼서 보스 14마리를 물리치는 3D 게임이야. 광고 없고 무료야 😄
 ```
 
-### SNS·카페용 (자세히)
+### 링크 보낼 때 (Gmail 받은 뒤)
 ```
-[테스터 모집] 서부 3D 슈팅 게임 「황야의 배지」 🤠
+고마워! 🙌 아래 링크 열고 「테스터 되기」 누른 다음, 이어서 나오는 구글 플레이 링크에서 설치해 줘.
+[링크]
+설치가 안 되면 구글 플레이에 로그인한 계정이 알려 준 Gmail과 같은지 확인해 줘!
+```
 
-혼자 만든 첫 게임을 Google Play에 올리려고 해요.
-출시 전 비공개 테스트에 참여해 주실 분 15명을 찾습니다!
+### 커뮤니티·카페·SNS용 (한국어)
+```
+[테스터 모집] 서부 3D 액션 게임 「황야의 배지」 🤠 (안드로이드 · 14일)
+
+혼자 만든 게임을 구글 플레이에 출시하려고 합니다.
+비공개 테스트에 참여해 주실 분 15~20명을 찾아요!
 
 🎮 이런 게임이에요
-- 악당 웨이브를 막고 5웨이브마다 거대 보스와 대결 (보스 9종, 무대 7곳)
-- 무기 10종 · 탈것 4종 · 보안견 · 함정 · 무기 강화
-- 친구와 최대 4명: 협동(같은 적 함께) · 팀 대결 · 결투 대회
-- 주간 보스 러시 · 이번 주 이벤트 · 시즌 패스 · 온라인 순위표
-- 광고·결제 없음, 로그인 없음
+- 악당 웨이브를 막고 거대 보스 14마리와 대결 · 무대 12곳
+- 📖 이야기 모드 20장 · 🌙 밤 습격 · 🃏 카드 모험 · 🏇 탈것 경주
+- 친구와 최대 4명 협동 · 🐉 이번 주 친구 레이드
+- 광고·결제·로그인 없음 · 한국어/영어
 
 🙏 참여 방법
-1. 댓글이나 메시지로 Google Play용 Gmail 주소 알려 주기
+1. 댓글이나 쪽지로 구글 플레이용 Gmail 주소를 알려 주세요
 2. 받은 링크에서 「테스터 되기」 → 설치
-3. 14일 동안 앱 지우지 않기 (가끔 한 판!)
+3. 14일 동안 앱을 지우지 말아 주세요 (가끔 한 판!)
 
-💬 버그나 의견을 알려 주시면 정말 큰 도움이 돼요. 감사합니다!
+🐞 게임 안 일시정지 화면의 「버그 신고」로 의견을 주시면 큰 도움이 돼요.
+서로 테스트 품앗이도 환영합니다! 감사합니다 🤠
+```
+
+### Community post (English)
+```
+[Testers wanted] "Badge of the Frontier" – Wild West 3D action game 🤠 (Android · 14 days)
+
+I made this game on my own and I'm getting it ready for Google Play.
+I'm looking for 15–20 people to join the closed test!
+
+🎮 About the game
+- Hold off outlaw waves and fight 14 giant bosses across 12 stages
+- 📖 20-chapter story · 🌙 Night raid · 🃏 Card adventure · 🏇 Mount races
+- Co-op with up to 4 friends · 🐉 weekly friend raid
+- No ads, no purchases, no login · English/Korean
+
+🙏 How to join
+1. Send me the Gmail address you use on Google Play (comment or DM)
+2. Open the link I send, tap "Become a tester", then install
+3. Please keep the app installed for 14 days (an occasional game helps!)
+
+🐞 You can send feedback with "Report a bug" on the pause screen.
+Happy to test your app in return. Thank you! 🤠
 ```
 
 ---
