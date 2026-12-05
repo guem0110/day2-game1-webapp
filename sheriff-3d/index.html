@@ -5954,7 +5954,7 @@ function updateRace(dt){
 function raceFinish(){
   sfx('reward'); burst(P.x,2,P.z,0xffd54f,40);
   showMsg('🏁 결승! '+race.place+'등',2.4,'⏱ '+fmtRace(race.fin));
-  todoDone('race'); track('raceFin'); if(race.gh && race.gh.nm && race.fin<race.gh.t) track('beatFriendGhost'); if(race.place===1 && (race.bots.length || race.mp)) track('raceWin');
+  todoDone('race'); track('raceFin'); if(race.place===1 && race.bots.length && race.diff==='hell') track('raceHellWin'); if(race.gh && race.gh.nm && race.fin<race.gh.t) track('beatFriendGhost'); if(race.place===1 && (race.bots.length || race.mp)) track('raceWin');
   mGainXp(P.mount,20);
   if(race.place===1 && !race.mp) setTimeout(()=>{ if(race && mode==='play') startVPose('race'); },400);
 }
@@ -5966,18 +5966,18 @@ function raceEnd(){
   mode='over'; mouse.down=false; try{ document.exitPointerLock(); }catch(e){}
   raceHud.style.display='none';
   const field=1+race.bots.length+(race.mp&&mp?mpOthers().length:0);
-  let earned = fin ? (field>1 ? (race.mp?[200,120,80,50]:RACE_PRIZE)[Math.min(3,place-1)] : 60) : 0;
+  let earned = fin ? (field>1 ? (race.mp?[200,120,80,50]:RACE_PRIZE)[Math.min(3,place-1)] : 60) : 0; if(!race.mp) earned=Math.round(earned*RD().coin);
   if(race.weekly && fin) earned+=raceWeeklyBonus(fin);
   let rec=false, entry=null;
   if(fin){
     const best=raceBest(c);
     if(!best || fin<best.t){ rec=true; earned+=50; const bb=LS.get('sheriffRaceBest',{}); bb['c'+c]={t:fin, mt:race.mount}; LS.set('sheriffRaceBest',bb);
       if(race.rec.length>10){ LS.set('sheriffRaceGhost'+c,{t:fin, mt:race.mount, pts:race.rec}); uploadGhost(c,fin,race.mount,race.rec); } }
-    if(fin>=20){ entry={name:playerName, t:Math.round(fin*10), c, mt:race.mount, date:new Date().toISOString(), tt:titleOf(prog.lv)}; lastRace=entry; }
+    if(fin>=20){ entry={name:playerName, t:Math.round(fin*10), c, mt:race.mount, d:race.mp?'normal':(race.diff||'normal'), date:new Date().toISOString(), tt:titleOf(prog.lv)}; lastRace=entry; }
     seasonStar(race.mp?2:1,'탈것 경주');
   }
   addCoins(earned); const xg=gainXP(fin?80:20); garageSave();
-  boardTab='race'; raceBoardC=c; lastEntry=null;
+  boardTab='race'; raceBoardC=c; raceBoardD=race.mp?'normal':(race.diff||'normal'); lastEntry=null;
   showOverlay('<h1>'+(fin?(place===1&&field>1?'🏆 우승!':'🏁 결승!'):'🏇 경주 끝')+'</h1>'
     +'<p>🤠 <b id="ovName"></b> · '+C.name+' · '+MOUNTS[race.mount].icon+' '+MOUNTS[race.mount].name+'</p>'
     +(fin?'<p style="font-size:22px">⏱ <b>'+fmtRace(fin)+'</b>'+(field>1?' · <b>'+place+'등</b> / '+field+'명':'')+(rec?' · 🎉 내 최고 기록!':'')+'</p>':'<p>결승선을 지나지 못했어요.</p>')
@@ -6031,7 +6031,7 @@ function openRace(){
   let h='<button id="rcX" class="sec xbtn">✕</button><h1>🏇 탈것 경주</h1><p style="font-size:13px;opacity:.85;margin:4px 0">'+RACE_LAPS+'바퀴 · 빛나는 관문을 차례로 통과 · 💨 회피 버튼으로 대시 · 경주에서는 모든 탈것을 쓸 수 있고, 빠른 탈것과 느린 탈것의 차이가 줄어들어요</p>'
     +'<h3 style="margin:8px 0 4px">🗺 코스</h3><div class="diffsel">'+COURSES.map((C,i)=>{ const b=raceBest(i); return '<button data-rc="'+i+'" class="'+(raceOpt.c===i?'on':'')+'">'+C.name+'<br><small>'+(b?'⏱ '+fmtRace(b.t):'기록 없음')+'</small></button>'; }).join('')+'</div>'
     +'<h3 style="margin:8px 0 4px">🐎 탈것 <span style="font-size:12px;opacity:.7">차고에 있는 탈것만 나갈 수 있어요 ('+MOUNT_IDS.filter(raceMountOk).length+' / '+MOUNT_IDS.length+')</span></h3><div class="diffsel">'+MOUNT_IDS.map(k=>'<button data-rm="'+k+'" class="'+(raceOpt.mount===k?'on':'')+'" title="'+MOUNTS[k].name+(raceMountOk(k)?'':' · 🔒 차고에 없음')+'"'+(raceMountOk(k)?'':' disabled style="opacity:.35"')+'>'+(raceMountOk(k)?MOUNTS[k].icon:'🔒')+'</button>').join('')+'</div><div class="diffdesc">'+MOUNTS[raceOpt.mount].icon+' '+MOUNTS[raceOpt.mount].name+' · 경주 속도 '+(14+(MOUNTS[raceOpt.mount].speed-14)*0.2).toFixed(1)+(MOUNTS[raceOpt.mount].slowTurn?' · 방향 전환 느림':'')+'</div>'
-    +'<div class="diffsel"><button id="rcBots" class="'+(raceOpt.bots?'on':'')+'">🤖 컴퓨터 기수 3명 '+(raceOpt.bots?'켬':'끔')+'</button><button id="rcGhost" class="'+(raceOpt.ghost?'on':'')+'">👻 내 최고 기록 유령 '+(raceOpt.ghost?'켬':'끔')+'</button><button id="rcGSrc" class="'+(raceOpt.ghost&&raceOpt.gsrc==='friend'?'on':'')+'">'+(raceOpt.gsrc==='friend'?'👥 친구 유령과 달리기':'👥 친구 유령 끔')+'</button></div>'
+    +raceDiffRowHTML()+'<div class="diffsel"><button id="rcBots" class="'+(raceOpt.bots?'on':'')+'">🤖 컴퓨터 기수 3명 '+(raceOpt.bots?'켬':'끔')+'</button><button id="rcGhost" class="'+(raceOpt.ghost?'on':'')+'">👻 내 최고 기록 유령 '+(raceOpt.ghost?'켬':'끔')+'</button><button id="rcGSrc" class="'+(raceOpt.ghost&&raceOpt.gsrc==='friend'?'on':'')+'">'+(raceOpt.gsrc==='friend'?'👥 친구 유령과 달리기':'👥 친구 유령 끔')+'</button></div>'
     +'<div style="font-size:12px;opacity:.75">🔒 탈것은 보스 보물 상자에서 얻거나 🛒 상점·꾸미기 → 🐎 탈것 차고에서 살 수 있어요 · 차고의 레벨·색칠이 경주에도 보여요</div><button class="sec mini" id="rcGarage">🐎 탈것 차고 가기</button><br>'
     +'<button id="rcGo" class="bigstart">🏁 출발!</button>'+(roomApi?'<button class="sec" id="rcMp">👥 친구와 경주 (최대 4명)</button>':'')
     +'<p style="font-size:12px;opacity:.8;margin:6px 0">🎁 길 위의 노란 상자 = 아이템(🚀 부스터 · 🍌 미끄럼 덫 · 🛡 방패) · '+(TOUCH?'✨ 버튼':skillKeyName())+'로 써요</p>'
@@ -6040,6 +6040,7 @@ function openRace(){
   showOverlay(h,false);
   document.querySelectorAll('#card button[data-rc]').forEach(b=>b.onclick=()=>{ raceOpt.c=+b.dataset.rc; raceBoardC=raceOpt.c; LS.set('sheriffRaceC',raceOpt.c); openRace(); });
   document.querySelectorAll('#card button[data-rm]').forEach(b=>b.onclick=()=>{ raceOpt.mount=b.dataset.rm; LS.set('sheriffRaceM',raceOpt.mount); sfx(MOUNTS[raceOpt.mount].snd); openRace(); });
+  document.querySelectorAll('#rcDiff button[data-rd]').forEach(b=>b.onclick=()=>{ raceOpt.diff=b.dataset.rd; LS.set('sheriffRaceDiff',raceOpt.diff); raceBoardD=raceOpt.diff; openRace(); });
   $('rcBots').onclick=()=>{ raceOpt.bots=!raceOpt.bots; LS.set('sheriffRaceBots',raceOpt.bots?1:0); openRace(); };
   $('rcGhost').onclick=()=>{ raceOpt.ghost=!raceOpt.ghost; LS.set('sheriffRaceGhostOn',raceOpt.ghost?1:0); openRace(); };
   $('rcGSrc').onclick=async()=>{ raceOpt.gsrc=raceOpt.gsrc==='friend'?'me':'friend'; LS.set('sheriffRaceGSrc',raceOpt.gsrc); if(raceOpt.gsrc==='friend'){ raceOpt.ghost=true; LS.set('sheriffRaceGhostOn',1); await fbLoadGhosts(raceOpt.c); const g=friendGhost(raceOpt.c); toast(g?'👥 '+g.nm+'의 유령 ('+fmtRace(g.t)+')'+(g.friend?'':' · 이 코스 1등'):'👥 이 코스엔 아직 친구 유령이 없어요','없으면 내 유령과 달려요'); } openRace(); };
@@ -6050,7 +6051,7 @@ function openRace(){
   $('rcGarage').onclick=()=>openGarage(raceOpt.mount,'race');
   if($('rcMp')) $('rcMp').onclick=()=>openMp('race');
   $('rcX').onclick=showMenu; $('rcBack').onclick=()=>openSub('play');
-  boardTab='race'; raceBoardC=raceOpt.c; renderBoard(); featSeenNow('race'); tipOnce('race');
+  boardTab='race'; raceBoardC=raceOpt.c; raceBoardD=raceOpt.diff; renderBoard(); featSeenNow('race'); tipOnce('race');
 }
 function raceLobbyHTML(isHost){
   return '<h3 style="margin:8px 0 4px">🐎 내 탈것 <span style="font-size:12px;opacity:.7">차고에 있는 탈것만</span></h3><div class="diffsel" id="mprace">'+MOUNT_IDS.map(k=>'<button data-rm="'+k+'" class="'+(raceOpt.mount===k?'on':'')+'" title="'+MOUNTS[k].name+'"'+(raceMountOk(k)?'':' disabled style="opacity:.35"')+'>'+(raceMountOk(k)?MOUNTS[k].icon:'🔒')+'</button>').join('')+'</div>'
@@ -6067,16 +6068,17 @@ function cleanRace(x){
   if(!x||typeof x!=='object') return null;
   const t=Math.floor(Number(x.t)), c=Math.floor(Number(x.c));
   if(!(t>=200 && t<36000) || !COURSES[c]) return null;
-  return {name:String(x.name||'???').slice(0,12), t, c, mt:MOUNTS[x.mt]?String(x.mt):'horse', date:String(x.date||'').slice(0,40), ...(x.tt?{tt:String(x.tt).slice(0,12)}:{})};
+  return {name:String(x.name||'???').slice(0,12), t, c, mt:MOUNTS[x.mt]?String(x.mt):'horse', d:['easy','normal','hard','hell'].includes(x.d)?x.d:'normal', date:String(x.date||'').slice(0,40), ...(x.tt?{tt:String(x.tt).slice(0,12)}:{})};
 }
 const sameRace=(a,b)=>a&&b&&a.date===b.date&&a.name===b.name&&a.t===b.t;
 function localRace(){ const a=LS.get('sheriffRaceRuns',[]); return Array.isArray(a)?a.map(cleanRace).filter(Boolean):[]; }
 function localSaveRace(en){ const a=localRace(); a.push(en); a.sort((x,y)=>x.t-y.t); LS.set('sheriffRaceRuns',a.slice(0,45)); }
-function raceRuns(c){ return ((((db||fb) && boardState!=='error') ? onlineRace.concat(failedRace) : localRace())).filter(r=>r.c===c && nameVisible(r.name)).sort((a,b)=>a.t-b.t||a.date.localeCompare(b.date)).slice(0,10); }
+var raceBoardD=null;
+function raceRuns(c,d){ d=d||raceBoardD||raceOpt.diff||'normal'; return ((((db||fb) && boardState!=='error') ? onlineRace.concat(failedRace) : localRace())).filter(r=>r.c===c && (r.d||'normal')===d && nameVisible(r.name)).sort((a,b)=>a.t-b.t||a.date.localeCompare(b.date)).slice(0,10); }
 async function saveRace(en){
   saveNote='';
   if(fb){
-    try{ const fields={name:{stringValue:en.name}, t:{integerValue:String(en.t)}, c:{integerValue:String(en.c)}, mt:{stringValue:en.mt}, date:{stringValue:en.date}}; if(en.tt) fields.tt={stringValue:en.tt};
+    try{ const fields={name:{stringValue:en.name}, t:{integerValue:String(en.t)}, c:{integerValue:String(en.c)}, mt:{stringValue:en.mt}, d:{stringValue:en.d||'normal'}, date:{stringValue:en.date}}; if(en.tt) fields.tt={stringValue:en.tt};
       const r=await fetch(fbBase()+'/scores_race?key='+encodeURIComponent(fb.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
       if(!r.ok) throw new Error('HTTP '+r.status); if(!onlineRace.some(r2=>sameRace(r2,en))) onlineRace.push(en); }
     catch(e){ saveNote='온라인 순위표에 저장하지 못해 이 기기에만 저장했어요.'; failedRace.push(en); localSaveRace(en); }
@@ -6104,6 +6106,7 @@ function renderRaceBoard(el){
   COURSES.forEach((C,i)=>{ const b=document.createElement('button'); b.textContent=C.name; if(i===raceBoardC) b.className='on'; b.onclick=(ev)=>{ ev.stopPropagation(); raceBoardC=i; renderBoard(); }; tabs.appendChild(b); });
   { const b=document.createElement('button'); b.textContent='📅 이번 주'; if(raceBoardC<0) b.className='on'; b.onclick=(ev)=>{ ev.stopPropagation(); raceBoardC=-1; renderBoard(); }; tabs.appendChild(b); }
   el.appendChild(tabs);
+  { const dt2=document.createElement('div'); dt2.className='tabs'; const cur=raceBoardD||raceOpt.diff||'normal'; RACE_DIFF_KEYS.forEach(k=>{ const b=document.createElement('button'); b.textContent=RACE_DIFFS[k].icon+' '+RACE_DIFFS[k].name; if(k===cur) b.className='on'; b.onclick=(ev)=>{ ev.stopPropagation(); raceBoardD=k; renderBoard(); }; dt2.appendChild(b); }); el.appendChild(dt2); }
   const runs=raceBoardC<0?weeklyRuns():raceRuns(raceBoardC);
   if(!runs.length){ const p=document.createElement('div'); p.className='note'; p.textContent=boardState==='loading'?'순위를 불러오는 중...':'이 코스 기록이 아직 없어요. 🎮 놀이 → 🏇 탈것 경주에서 도전해 보세요!'; el.appendChild(p); }
   else {
@@ -6369,9 +6372,17 @@ ACH.push(
 // =====================================================
 //  🌐 English · ⏸ 자동 멈춤 · 📲 진동 · 🖥 성능 자동 조절 · 🎁 돌아오기 선물 · 🧯 오류 기록
 // =====================================================
-const GAME_VER='1.8.4';
+const GAME_VER='1.8.5';
 var LANG = SET.lang || ((navigator.language||'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en');
 const I18N_RAW=`황야의 배지|Badge of the Frontier
+🌵 봇이 느리고 아이템을 덜 써요 · 코인 ×0.8|🌵 Bots are slower and use fewer items · coins ×0.8
+🤠 기본 경주|🤠 Standard race
+🔥 봇이 빠르고 공격 아이템을 자주 써요 · 🪨 굴러오는 바위 · 코인 ×1.3|🔥 Bots are faster and attack often · 🪨 rolling boulders · coins ×1.3
+💀 봇이 아주 빠르고 끈질겨요 · 🪨 바위가 자주 · 코인 ×1.6|💀 Bots are very fast and relentless · 🪨 frequent boulders · coins ×1.6
+🌾 회전초에 부딪혔어요!|🌾 Hit by a tumbleweed!
+🪨 굴러온 바위에 부딪혔어요!|🪨 Hit by a rolling boulder!
+지옥의 질주|Hell ride
+💀 지옥 난이도 경주에서 1등|Win a race on 💀 Hell
 다이너마이트|Dynamite
 🪢 올가미|🪢 Lasso
 ⚡ 번개|⚡ Lightning
@@ -10050,7 +10061,7 @@ raceItemsTick=function(dt){
       if(r==='me'){ if(!P.raceItem && !race.fin){ P.raceItem=giveRaceItem('me'); sfx('pickup'); popText('🎁 '+RITEMS[P.raceItem].icon+' '+RITEMS[P.raceItem].name+' ('+(TOUCH?'✨ 버튼':skillKeyName())+'로 쓰기)','#ffd54f',1.4); } }
       else if(!r.item) r.item=giveRaceItem(r); break; } } }
   // 컴퓨터 기수의 아이템 쓰기
-  for(const b of race.bots){ if(!b.item) continue; b.itemT=(b.itemT||0)+dt; if(b.itemT<1.2) continue; b.itemT=0;
+  for(const b of race.bots){ if(!b.item) continue; b.itemT=(b.itemT||0)+dt; if(b.itemT<RD().item) continue; b.itemT=0;
     const it=b.item;
     if(it==='boost'){ b.boostT=2; b.item=null; } else if(it==='shield'){ b.shieldT=6; b.item=null; }
     else if(it==='trap'){ if(Math.hypot(P.x-b.x,P.z-b.z)<18){ dropRaceTrap(b.x+Math.sin(b.yaw)*2.5,b.z+Math.cos(b.yaw)*2.5,b); b.item=null; } }
@@ -10095,6 +10106,63 @@ raceItemHud=function(){
 };
 ACH.push({id:'raceBomb5', icon:'🧨', name:'경주 폭파범', desc:'경주에서 다이너마이트 5번 맞히기', key:'raceBomb', n:5, coin:150},
          {id:'raceStar', icon:'⭐', name:'반짝반짝 질주', desc:'⭐ 별로 기수 3명 밀쳐 내기', key:'raceStarBump', n:3, coin:150});
+
+// =====================================================
+//  🏇 경주 난이도 4단계 (쉬움 · 보통 · 어려움 · 지옥)
+//  봇 속도·대시·아이템, 보상, 순위표, 굴러오는 바위(어려움 이상)가 달라져요
+// =====================================================
+const RACE_DIFFS={
+  easy:  {icon:'🌵',name:'쉬움',   spd:0.86, dash:1.5,  item:2.2, atk:0.5, coin:0.8, obs:0},
+  normal:{icon:'🤠',name:'보통',   spd:1,    dash:1,    item:1.2, atk:1,   coin:1,   obs:0},
+  hard:  {icon:'🔥',name:'어려움', spd:1.08, dash:0.75, item:0.8, atk:1.5, coin:1.3, obs:7},
+  hell:  {icon:'💀',name:'지옥',   spd:1.16, dash:0.55, item:0.5, atk:2.2, coin:1.6, obs:4}
+};
+const RACE_DIFF_KEYS=Object.keys(RACE_DIFFS);
+raceOpt.diff=RACE_DIFFS[LS.get('sheriffRaceDiff','normal')]?LS.get('sheriffRaceDiff','normal'):'normal';
+function RD(){ return RACE_DIFFS[(race&&race.diff)||raceOpt.diff]||RACE_DIFFS.normal; }
+function raceDiffRowHTML(){ return '<div class="diffsel" id="rcDiff">'+RACE_DIFF_KEYS.map(k=>'<button data-rd="'+k+'" class="'+(raceOpt.diff===k?'on':'')+'">'+RACE_DIFFS[k].icon+' '+RACE_DIFFS[k].name+'</button>').join('')+'</div>'
+  +'<div class="diffdesc" style="font-size:12px">'+({easy:'🌵 봇이 느리고 아이템을 덜 써요 · 코인 ×0.8',normal:'🤠 기본 경주',hard:'🔥 봇이 빠르고 공격 아이템을 자주 써요 · 🪨 굴러오는 바위 · 코인 ×1.3',hell:'💀 봇이 아주 빠르고 끈질겨요 · 🪨 바위가 자주 · 코인 ×1.6'})[raceOpt.diff]+'</div>'; }
+const _startRaceRD=startRace;
+startRace=function(o){
+  _startRaceRD(o);
+  if(race){ race.diff = (race.mp || (o&&o.force&&bounty)) ? 'normal' : ((o&&o.diff)||raceOpt.diff); race.obs=[]; race.obsT=4; }
+};
+// 봇: 난이도만큼 빠르고, 대시를 더 자주
+const _updateRaceBotRD=updateRaceBot;
+updateRaceBot=function(b,dt,meProg){
+  const base=b.base, D=RD(); b.base=base*D.spd;
+  try{ _updateRaceBotRD(b,dt,meProg); } finally { b.base=base; }
+  if(b.dashT>0.55 && !b.dashAdj){ b.dashAdj=1; b.dashCd*=D.dash; } else if(b.dashT<=0) b.dashAdj=0;
+};
+// 봇 아이템: 어려울수록 공격 아이템을 자주, 쉬울수록 덜 받음
+const _giveRaceItemRD=giveRaceItem;
+giveRaceItem=function(who){
+  if(who && who!=='me' && !race.mp){ const D=RD();
+    if(D.atk<1 && Math.random()>D.atk) return null;
+    if(D.atk>1 && Math.random()<(D.atk-1)/D.atk){ const A=['bomb','lasso','bolt','twister','trap']; return A[Math.floor(Math.random()*A.length)]; } }
+  return _giveRaceItemRD(who);
+};
+// 🪨 굴러오는 바위 (어려움 이상)
+function raceObsTick(dt){
+  const D=RD(); if(!race || !D.obs || race.state!=='go' || race.mp) return;
+  race.obsT-=dt;
+  if(race.obsT<=0 && !race.fin){ race.obsT=D.obs*(0.7+Math.random()*0.6);
+    const n=race.n, gi=(race.p+2)%n, a=race.gates[gi], b=race.gates[(gi+1)%n], dx=b.x-a.x, dz=b.z-a.z, dl=Math.hypot(dx,dz)||1, nx=-dz/dl, nz=dx/dl, side=Math.random()<0.5?-1:1;
+    const t=0.3+Math.random()*0.4, cx=a.x+dx*t, cz=a.z+dz*t, sx=cx+nx*side*16, sz=cz+nz*side*16;
+    const desert=['사막','협곡'].some(w=>(race.C.name||'').includes(w));
+    const m=new THREE.Mesh(new THREE.IcosahedronGeometry(desert?1.1:1.3,0),lam(desert?0xc8a165:0x8d6e63)); m.position.set(sx,desert?1.1:1.3,sz); m.castShadow=true; raceG.add(m);
+    const L=32, line=new THREE.Mesh(boxGeo(L,0.05,2.6),new THREE.MeshBasicMaterial({color:DANGER(),transparent:true,opacity:0.35,depthWrite:false})); line.position.set(cx,0.06,cz); line.rotation.y=Math.atan2(-nz,nx); raceG.add(line);
+    race.obs.push({m,line,x:sx,z:sz,vx:-nx*side*11,vz:-nz*side*11,warn:0.9,life:4.2,hit:new Set(),desert});
+  }
+  for(let i=race.obs.length-1;i>=0;i--){ const o=race.obs[i]; o.life-=dt;
+    if(o.warn>0){ o.warn-=dt; if(o.warn<=0){ raceG.remove(o.line); o.line.geometry.dispose(); o.line=null; sfx('thud'); } }
+    else { o.x+=o.vx*dt; o.z+=o.vz*dt; o.m.position.x=o.x; o.m.position.z=o.z; o.m.rotation.x+=dt*6; o.m.rotation.z+=dt*4; if(Math.random()<0.3) burst(o.x,0.4,o.z,o.desert?0xd7b98a:0x8d8478,2);
+      for(const r of riRacers()){ if(o.hit.has(r)) continue; const q=riPos(r); if(Math.hypot(q.x-o.x,q.z-o.z)<2.0){ o.hit.add(r); if(r==='me') riHit('me',0.9,o.desert?'🌾 회전초에 부딪혔어요!':'🪨 굴러온 바위에 부딪혔어요!'); else riHit(r,0.9,''); } } }
+    if(o.life<=0){ raceG.remove(o.m); o.m.geometry.dispose(); if(o.line) raceG.remove(o.line); race.obs.splice(i,1); } }
+}
+const _raceItemsTickRD=raceItemsTick;
+raceItemsTick=function(dt){ _raceItemsTickRD(dt); raceObsTick(dt); };
+ACH.push({id:'raceHell', icon:'💀', name:'지옥의 질주', desc:'💀 지옥 난이도 경주에서 1등', key:'raceHellWin', n:1, coin:500});
 
 // =====================================================
 //  업데이트
