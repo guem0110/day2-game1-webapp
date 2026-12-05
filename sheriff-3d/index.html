@@ -6369,9 +6369,18 @@ ACH.push(
 // =====================================================
 //  🌐 English · ⏸ 자동 멈춤 · 📲 진동 · 🖥 성능 자동 조절 · 🎁 돌아오기 선물 · 🧯 오류 기록
 // =====================================================
-const GAME_VER='1.8.2';
+const GAME_VER='1.8.3';
 var LANG = SET.lang || ((navigator.language||'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en');
 const I18N_RAW=`황야의 배지|Badge of the Frontier
+🔒 개인정보처리방침|🔒 Privacy policy
+어떤 정보를 어떻게 다루는지|What we collect and how we use it
+· 회원가입·로그인이 없고, 이름·전화번호·이메일·위치 같은 개인정보를 모으지 않아요.|· No sign-up or login; we don't collect personal info like your name, phone number, email or location.
+· 순위표에는 내가 정한 닉네임·칭호·점수·기록 시간만 올라가요.|· Leaderboards only show the nickname you choose, your title, score and time.
+· 문제가 생기면 오류 내용·게임 버전·기기 종류만 남아요 (이름·기기 번호 없음).|· If something goes wrong, only the error, game version and device type are recorded (no name or device ID).
+· 광고와 결제가 없어요.|· No ads and no purchases.
+· 기록 삭제·문의:|· Delete records or contact us:
+🔗 전체 내용 보기|🔗 Read the full policy
+📋 주소 복사|📋 Copy link
 이번 주:|This week:
 다음 주:|Next week:
 ← 왼쪽 드래그: 이동 · 오른쪽 드래그: 시점 →|← Drag left: move · drag right: look →
@@ -9443,7 +9452,7 @@ function applySetTabs(){
   bar.innerHTML=SET_TABS.map(([k,t])=>'<button data-stab="'+k+'" class="'+(k===setTab?'on':'')+'">'+t+'</button>').join(''); prog.before(bar);
   const paint=()=>{ prog.querySelectorAll('.row2').forEach(r=>{ const el=r.querySelector('[id]'); const id=el?el.id:''; const k=SET_MAP[id.replace(/V$/,'')]||'etc'; r.style.display=k===setTab?'':'none'; });
     prog.querySelectorAll('h3').forEach(h=>h.style.display='none');
-    let ex=prog.querySelector('.setextra'); if(setTab==='etc' && !ex){ ex=document.createElement('div'); ex.className='setextra'; ex.innerHTML='<div class="row2"><div class="grow"><b>💾 기록 백업</b><br><small>폰을 바꿔도 기록 옮기기</small></div><button class="mini" id="seBackup" style="margin:0">열기</button></div><div class="row2"><div class="grow"><b>📝 의견 보내기</b></div><button class="mini" id="seFb" style="margin:0">열기</button></div><div class="row2"><div class="grow"><b>🐞 버그 신고</b><br><small>안 되는 기능 알려 주기</small></div><button class="mini" id="seBug" style="margin:0">열기</button></div>'; prog.appendChild(ex); $('seBackup').onclick=openBackup; $('seFb').onclick=openFeedback; $('seBug').onclick=openBugReport; }
+    let ex=prog.querySelector('.setextra'); if(setTab==='etc' && !ex){ ex=document.createElement('div'); ex.className='setextra'; ex.innerHTML='<div class="row2"><div class="grow"><b>💾 기록 백업</b><br><small>폰을 바꿔도 기록 옮기기</small></div><button class="mini" id="seBackup" style="margin:0">열기</button></div><div class="row2"><div class="grow"><b>📝 의견 보내기</b></div><button class="mini" id="seFb" style="margin:0">열기</button></div><div class="row2"><div class="grow"><b>🐞 버그 신고</b><br><small>안 되는 기능 알려 주기</small></div><button class="mini" id="seBug" style="margin:0">열기</button></div><div class="row2"><div class="grow"><b>🔒 개인정보처리방침</b><br><small>어떤 정보를 어떻게 다루는지</small></div><button class="mini" id="sePriv" style="margin:0">열기</button></div>'; prog.appendChild(ex); $('seBackup').onclick=openBackup; $('seFb').onclick=openFeedback; $('seBug').onclick=openBugReport; $('sePriv').onclick=openPrivacy; }
     if(ex) ex.style.display=setTab==='etc'?'':'none';
     bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.stab===setTab)); };
   bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{ setTab=b.dataset.stab; paint(); });
@@ -9924,6 +9933,20 @@ raceOpt.gsrc=LS.get('sheriffRaceGSrc','me');
 const _openRace=openRace;
 openRace=function(...a){ const r=_openRace(...a); if(raceOpt.gsrc==='friend' && fb && !fbGhosts[raceOpt.c]) fbLoadGhosts(raceOpt.c); return r; };
 
+// ---------- 🔒 개인정보처리방침 (설정 → 계정·기타) ----------
+const PRIVACY_URL='https://guem0110.github.io/day2-game1-webapp/sheriff-3d/privacy.html', DEV_EMAIL='starbadge.studio@gmail.com';
+function openPrivacy(){
+  showModal('<h3>🔒 개인정보처리방침</h3><div style="text-align:left;font-size:14px;line-height:1.6">'
+    +'· 회원가입·로그인이 없고, 이름·전화번호·이메일·위치 같은 개인정보를 모으지 않아요.<br>'
+    +'· 순위표에는 내가 정한 닉네임·칭호·점수·기록 시간만 올라가요.<br>'
+    +'· 문제가 생기면 오류 내용·게임 버전·기기 종류만 남아요 (이름·기기 번호 없음).<br>'
+    +'· 광고와 결제가 없어요.<br>'
+    +'· 기록 삭제·문의: <b data-notr="1">'+DEV_EMAIL+'</b></div>'
+    +'<p><a id="prvLink" href="'+PRIVACY_URL+'" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">🔗 전체 내용 보기</a></p>'
+    +'<button class="sec" id="prvCopy">📋 주소 복사</button>');
+  $('prvCopy').onclick=()=>copyText(PRIVACY_URL);
+  track('privacyOpen');
+}
 // =====================================================
 //  업데이트
 // =====================================================

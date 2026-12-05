@@ -73,8 +73,8 @@ Play Console → **모든 앱 → 앱 만들기**
    - **의견 URL 또는 이메일**: `starbadge.studio@gmail.com`
 4. **새 버전 만들기**
    - Play 앱 서명: **사용(기본값)** 그대로 두기
-   - App Bundle 업로드: `badge-of-the-frontier-1.8.2.aab`
-   - 버전 이름: `1.8.2` (자동으로 채워짐)
+   - App Bundle 업로드: `badge-of-the-frontier-1.8.3.aab`
+   - 버전 이름: `1.8.3` (자동으로 채워짐)
    - 출시 노트 (한국어):
      ```
      <ko-KR>
